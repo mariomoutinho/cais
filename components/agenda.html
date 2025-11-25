@@ -1,0 +1,55 @@
+<section class="card">
+  <h2>Agendamentos</h2>
+
+  <form class="form">
+    <div class="form__linha">
+      <div class="form__grupo">
+        <label for="agenda-data">Data</label>
+        <input type="date" id="agenda-data">
+      </div>
+      <div class="form__grupo">
+        <label for="agenda-hora">Horário</label>
+        <input type="time" id="agenda-hora">
+      </div>
+    </div>
+
+    <div class="form__grupo">
+      <label for="agenda-tipo">Tipo de atendimento</label>
+      <select id="agenda-tipo">
+        <option value="">Selecione...</option>
+        <option>Consulta individual</option>
+        <option>Grupo terapêutico</option>
+        <option>Retorno</option>
+        <option>Atendimento familiar</option>
+      </select>
+    </div>
+
+    <div class="form__grupo">
+      <label for="agenda-notas">Notas do agendamento</label>
+      <textarea id="agenda-notas" rows="2"
+        placeholder="Ex: foco da sessão, combinados, observações logísticas."></textarea>
+    </div>
+
+    <button type="button" class="btn btn--primario">
+      Agendar
+    </button>
+  </form>
+
+  <div class="lista">
+    <h3>Próximos atendimentos</h3>
+    <ul>
+      <li>
+        <span class="lista__titulo">21/11 – 14:00 • Consulta individual</span>
+        <span class="lista__detalhe">
+          Revisão de plano terapêutico e combinação de metas.
+        </span>
+      </li>
+      <li>
+        <span class="lista__titulo">28/11 – 16:30 • Atendimento familiar</span>
+        <span class="lista__detalhe">
+          Alinhamento com família sobre rede de cuidados.
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>

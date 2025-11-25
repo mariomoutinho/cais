@@ -1,0 +1,29 @@
+<header class="header">
+  <div class="header__inner">
+
+    <!-- Lado esquerdo: logo + título -->
+    <!-- Lado esquerdo: logo + título (vira link) -->
+<a href="index.php#cadastro-convivente" class="header__left">
+  <div class="header__logo">
+    <!-- Se não tiver imagem, pode apagar a tag <img> -->
+    <img src="img/logo-cais.png" alt="Logo CAIS" style="max-width: 28px; max-height: 28px;">
+  </div>
+
+  <div>
+    <h1 class="header__title">CAIS</h1>
+    <p class="header__subtitle">Painel de Acompanhamento Clínico</p>
+  </div>
+</a>
+
+
+    <!-- Lado direito: saudação + sair -->
+    <div class="header__right">
+      <span class="header__user">Olá, Dra. Bruna</span>
+
+      <form action="logout.php" method="POST" style="margin: 0;">
+        <button type="submit" class="header__logout-btn">Sair</button>
+      </form>
+    </div>
+
+  </div>
+</header>

@@ -1,0 +1,44 @@
+<section class="card card--evolucao">
+  <h2>Evolução clínica</h2>
+
+  <form class="form form--evolucao">
+    <div class="form__linha">
+      <div class="form__grupo">
+        <label for="evolucao-data">Data da evolução</label>
+        <input type="date" id="evolucao-data">
+      </div>
+      <div class="form__grupo">
+        <label for="evolucao-sessao">Sessão nº</label>
+        <input type="number" id="evolucao-sessao" min="1" placeholder="Ex: 5">
+      </div>
+    </div>
+
+    <div class="form__grupo">
+      <label for="evolucao-texto">Registro da evolução</label>
+      <textarea id="evolucao-texto" rows="4"
+        placeholder="Descreva objetivos trabalhados, resposta do usuário, avanços, dificuldades e plano para próxima sessão."></textarea>
+    </div>
+
+    <button type="button" class="btn btn--secundario">
+      Salvar evolução
+    </button>
+  </form>
+
+    <div class="lista lista--evolucao">
+      <h3>Últimas evoluções</h3>
+      <ul>
+        <li>
+          <span class="lista__titulo">Sessão 4 – 14/11</span>
+          <span class="lista__detalhe">
+            Paciente mostrou maior capacidade de nomear emoções. Introduzido exercício de respiração.
+          </span>
+        </li>
+        <li>
+          <span class="lista__titulo">Sessão 3 – 07/11</span>
+          <span class="lista__detalhe">
+            Trabalhada linha do tempo de eventos significativos e gatilhos principais.
+          </span>
+        </li>
+      </ul>
+    </div>
+</section>

@@ -1,0 +1,857 @@
+/* ===========================
+   Variáveis de cor e base
+   =========================== */
+:root {
+  --bg-page: #f3f4f6;
+  --card-bg: #ffffff;
+  --border-subtle: #e5e7eb;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #10b981;
+  --danger: #b91c1c;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --radius-card: 24px;
+  --radius-input: 999px;
+}
+
+/* ===========================
+   Reset simples
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+
+
+/* ===========================
+   Layout principal
+   =========================== */
+
+.layout {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 16px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===========================
+   Cards
+   =========================== */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 24px 28px;
+  box-shadow:
+    0 20px 25px -5px rgba(15, 23, 42, 0.08),
+    0 8px 10px -6px rgba(15, 23, 42, 0.05);
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.card h3 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+
+/* ===========================
+   Formulários
+   =========================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form__linha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  /* some título e subtítulo */
+  .header__subtitle,
+  .header__title {
+    display: none;
+  }
+
+  /* faz o conteúdo do header encostar mais nas bordas */
+  .header {
+    padding: 6px;
+  }
+
+  .header__inner {
+    max-width: 100%;          /* ocupa toda a largura */
+    margin: 0;                /* sem margem lateral */
+    padding: 8px 8px;         /* bem coladinho nas bordas */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo à esquerda, Sair à direita */
+    gap: 8px;
+  }
+
+  .header__left {
+    gap: 6px;
+  }
+
+  .header__logo img {
+    max-width: 24px;
+    max-height: 24px;
+  }
+
+  .header__user {
+    font-size: 12px;
+    white-space: nowrap;  /* mantém o nome numa linha só */
+  }
+
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .form__linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__grupo label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.form__grupo input,
+.form__grupo select,
+.form__grupo textarea {
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form__grupo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form__grupo input:focus,
+.form__grupo select:focus,
+.form__grupo textarea:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* ===========================
+   Botões
+   =========================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn--primario {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn--primario:hover {
+  background: var(--primary-hover);
+}
+
+.btn--link {
+  background: transparent;
+  color: var(--primary);
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+}
+
+.btn--link:hover {
+  text-decoration: none;
+}
+
+/* ===========================
+   Card Lista de conviventes
+   =========================== */
+
+.card--lista-pacientes h2 {
+  margin-bottom: 12px;
+}
+
+/* Busca */
+.busca-convivente {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.busca-convivente label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.busca-convivente__linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.busca-convivente__linha input {
+  flex: 1;
+  border-radius: var(--radius-input);
+}
+
+/* Sugestões flutuantes */
+.busca-convivente__sugestoes {
+  position: relative;
+  margin-top: 4px;
+}
+
+.busca-convivente__sugestoes.visivel {
+  position: relative;
+}
+
+.busca-convivente__sugestoes.visivel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Caixa real de sugestões */
+.busca-convivente__sugestoes.visivel > .sugestoes-lista,
+.busca-convivente__sugestoes .sugestoes-lista {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.sugestoes-lista {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  max-height: 260px;
+  overflow-y: auto;
+  box-shadow:
+    0 20px 25px -5px rgba(15, 23, 42, 0.08),
+    0 8px 10px -6px rgba(15, 23, 42, 0.05);
+}
+
+/* Se você estiver apenas usando #busca-sugestoes como container direto */
+.busca-convivente__sugestoes.visivel {
+  background: transparent;
+}
+
+.sugestao-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.sugestao-item + .sugestao-item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sugestao-item:hover {
+  background: #eff6ff;
+}
+
+.sugestao-nome {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.sugestao-linha {
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sugestao-label {
+  font-weight: 700;
+}
+
+.sugestao-valor {
+  font-weight: 400;
+}
+
+.sugestao-vazia {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Rodapé das sugestões */
+.sugestao-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn-cadastrar-convivente {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ===========================
+   Tabela de conviventes
+   =========================== */
+
+.tabela-pacientes-container {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.tabela-pacientes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela-pacientes th,
+.tabela-pacientes td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tabela-pacientes th {
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #f9fafb;
+}
+
+.tabela-pacientes tbody tr:hover {
+  background: #f3f4ff;
+}
+
+/* ===========================
+   Lista de ocorrências (cards)
+   =========================== */
+
+.lista-ocorrencias-container {
+  max-height: 260px;        /* altura máxima do bloco */
+  overflow-y: auto;         /* barra de rolagem vertical se passar disso */
+  margin-top: 8px;
+}
+
+.lista-ocorrencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-ocorrencias__item {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.lista-ocorrencias__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.lista-ocorrencias__data {
+  font-weight: 600;
+}
+
+.lista-ocorrencias__tipo {
+  font-weight: 600;
+}
+
+.lista-ocorrencias__profissional {
+  font-style: italic;
+}
+
+.lista-ocorrencias__descricao {
+  font-size: 13px;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.lista-ocorrencias__acoes {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn--acao {
+  font-size: 12px;
+  padding: 0;
+}
+
+.btn--acao-excluir {
+  color: var(--danger);
+}
+
+/* ===========================
+   Utilitários
+   =========================== */
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
+/* ===== Modal SOAP IA ===== */
+
+.modal-soap {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-soap--aberto {
+  display: flex;
+}
+
+.modal-soap__content {
+  max-width: 720px;
+  width: 100%;
+}
+
+.modal-soap__botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* botão secundário simples */
+.btn--secundario {
+  background: #e5e7eb;
+  color: var(--text-main);
+}
+.btn--secundario:hover {
+  background: #d1d5db;
+}
+/* ===========================
+   Calendário (agenda do usuário)
+   =========================== */
+
+.calendar__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 600px) {
+  .calendar__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.calendar__month-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.calendar__month-label {
+  font-weight: 600;
+}
+
+.calendar__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.calendar__nav-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Grid do calendário */
+
+.calendar {
+  margin-top: 8px;
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.calendar__weekdays > div {
+  padding: 4px 0;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar__day {
+  position: relative;
+  min-height: 60px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  padding: 4px 6px;
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.calendar__day--empty {
+  background: transparent;
+  border: none;
+}
+
+.calendar__day-number {
+  font-weight: 600;
+}
+
+.calendar__day--has-event {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  cursor: pointer;
+}
+
+.calendar__day--has-event:hover {
+  background: #e0e7ff;
+}
+
+/* Pontinho indicando que há evento */
+.calendar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+
+/* Tooltip flutuante com os eventos do dia */
+
+.calendar__tooltip {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  margin-top: 6px;
+  background: #111827;
+  color: #f9fafb;
+  padding: 8px 10px;
+  border-radius: 8px;
+  min-width: 200px;
+  max-width: 260px;
+  font-size: 11px;
+  box-shadow:
+    0 10px 15px -3px rgba(15, 23, 42, 0.3),
+    0 4px 6px -4px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+/* Triângulo do tooltip */
+.calendar__tooltip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 6px 6px 6px;
+  border-style: solid;
+  border-color: transparent transparent #111827 transparent;
+}
+
+.calendar__tooltip-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.calendar__tooltip-item + .calendar__tooltip-item {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(249, 250, 251, 0.15);
+}
+
+.calendar__tooltip-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mostrar tooltip no hover do dia */
+.calendar__day--has-event:hover .calendar__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+/* ===========================
+   Responsivo - Tablet (≤ 1024px)
+   =========================== */
+
+@media (max-width: 1024px) {
+  .layout {
+    max-width: 100%;
+    margin: 16px auto 24px;
+    padding: 0 12px 20px;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 20px 20px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+
+  .tabela-pacientes th,
+  .tabela-pacientes td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .lista-ocorrencias-container {
+    max-height: 320px;
+  }
+
+  .calendar__day {
+    min-height: 50px;
+    font-size: 11px;
+  }
+}
+
+/* ===========================
+   Responsivo - Celular (≤ 600px)
+   =========================== */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .layout {
+    max-width: 100%;
+    margin: 12px auto 20px;
+    padding: 0 10px 16px;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .card h2 {
+    font-size: 17px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+  }
+
+  /* Form em uma coluna e com menos espaço */
+  .form {
+    gap: 12px;
+  }
+
+  .form__linha {
+    grid-template-columns: minmax(0, 1fr); /* já tinha em 700px, reforça pro mobile */
+    gap: 12px;
+  }
+
+  .form__grupo input,
+  .form__grupo select,
+  .form__grupo textarea {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  /* Botões ocupam toda a largura (mais fácil de tocar) */
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Linha de busca: empilha input e botão */
+  .busca-convivente__linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .busca-convivente__linha input {
+    width: 100%;
+  }
+
+  .busca-convivente__linha .btn,
+  .busca-convivente__linha button {
+    width: 100%;
+  }
+
+  /* Tabela mais compacta e com scroll horizontal já encaixado */
+  .tabela-pacientes-container {
+    margin-top: 8px;
+    margin-left: -10px;
+    margin-right: -10px;
+    padding: 0 10px;
+  }
+
+  .tabela-pacientes {
+    font-size: 12px;
+  }
+
+  .tabela-pacientes th,
+  .tabela-pacientes td {
+    padding: 8px 6px;
+  }
+
+  /* Lista de ocorrências: mais alta no mobile */
+  .lista-ocorrencias-container {
+    max-height: 60vh;
+  }
+
+  .lista-ocorrencias__item {
+    padding: 8px 10px;
+  }
+
+  .lista-ocorrencias__descricao {
+    font-size: 12px;
+  }
+
+  /* Calendário no mobile */
+  .calendar__weekdays {
+    font-size: 10px;
+  }
+
+  .calendar__grid {
+    gap: 2px;
+  }
+
+  .calendar__day {
+    min-height: 42px;
+    padding: 3px 4px;
+    font-size: 10px;
+  }
+
+  /* Tooltip mais "colado" e encaixado na lateral, pra não sair da tela */
+  .calendar__tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+    max-width: 220px;
+  }
+}

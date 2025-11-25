@@ -1,0 +1,52 @@
+<section class="card card--ocorrencia">
+  <h2>Registro de ocorrências</h2>
+
+  <form class="form form--ocorrencia">
+    <div class="form__linha">
+      <div class="form__grupo">
+        <label for="ocorrencia-data">Data</label>
+        <input type="date" id="ocorrencia-data">
+      </div>
+
+      <div class="form__grupo">
+        <label for="ocorrencia-tipo">Tipo de ocorrência</label>
+        <select id="ocorrencia-tipo">
+          <option value="">Selecione...</option>
+          <option>Crise emocional</option>
+          <option>Abandono de sessão</option>
+          <option>Intercorrência clínica</option>
+          <option>Contato da família</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form__grupo">
+      <label for="ocorrencia-desc">Descrição detalhada</label>
+      <textarea id="ocorrencia-desc" rows="3"
+        placeholder="Descreva o que aconteceu, contexto, desfecho e encaminhamentos."></textarea>
+    </div>
+
+    <button type="button" class="btn btn--secundario">
+      Registrar ocorrência
+    </button>
+  </form>
+
+  <div class="lista lista--ocorrencias">
+    <h3>Ocorrências recentes</h3>
+    <ul>
+      <li>
+        <span class="lista__titulo">10/11 – Crise emocional</span>
+        <span class="lista__detalhe">
+          Paciente apresentou choro intenso antes da sessão. Realizado acolhimento e replanejamento terapêutico.
+        </span>
+      </li>
+      <li>
+        <span class="lista__titulo">05/11 – Contato da família</span>
+        <span class="lista__detalhe">
+          Mãe relatou dificuldade de adesão do paciente às orientações. Agendado encontro conjunto.
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>

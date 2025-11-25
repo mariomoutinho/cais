@@ -1,0 +1,79 @@
+/* ===========================
+   Header CAIS
+   =========================== */
+
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 32px;
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.header__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.header__logo img {
+  max-width: 28px;
+  max-height: 28px;
+}
+
+.header__title {
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0;
+}
+
+.header__subtitle {
+  font-size: 13px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__user {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.header__logout-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.header__logout-btn:hover {
+  background: #1d4ed8;
+}
